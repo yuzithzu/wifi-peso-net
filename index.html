@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PisoWiFi Access</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0e0e0e;
+        color: #e6e6e6;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 380px;
+        margin: 35px auto;
+        padding: 25px;
+        background: #151515;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,255,255,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 5px;
+        color: #00eaff;
+        text-shadow: 0 0 8px #00eaff;
+    }
+
+    h3 {
+        color: #33cfff;
+        margin-bottom: 10px;
+        text-shadow: 0 0 5px #33cfff;
+    }
+
+    p { text-align: center; color: #ccc; }
+
+    .price-box {
+        padding: 12px;
+        margin: 10px 0;
+        background: #0f3b58;
+        color: white;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: center;
+        box-shadow: 0 0 8px #0ff;
+        transition: 0.2s;
+    }
+    .price-box:hover {
+        background: #0e6ea8;
+        box-shadow: 0 0 15px #0ff;
+    }
+
+    #qr-section, #ref-section, #voucher-section {
+        display: none;
+        margin-top: 20px;
+    }
+
+    img {
+        border-radius: 10px;
+        box-shadow: 0 0 10px #0099ff;
+    }
+
+    input {
+        width: 92%;
+        padding: 12px;
+        border-radius: 10px;
+        margin-top: 10px;
+        border: none;
+        outline: none;
+        font-size: 15px;
+        background: #1c1c1c;
+        color: #00eaff;
+        box-shadow: inset 0 0 8px #005577;
+    }
+
+    button {
+        width: 96%;
+        padding: 12px;
+        margin-top: 15px;
+        background: #0066ff;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 17px;
+        cursor: pointer;
+        box-shadow: 0 0 12px #0088ff;
+        transition: 0.2s;
+    }
+    button:hover {
+        background: #0080ff;
+        box-shadow: 0 0 18px #00aaff;
+    }
+
+    .voucher {
+        font-size: 22px;
+        background: #00151c;
+        padding: 18px;
+        border-radius: 10px;
+        text-align: center;
+        color: #00ffea;
+        font-weight: bold;
+        text-shadow: 0 0 10px #00fff2;
+        box-shadow: 0 0 20px #00bcd4;
+        letter-spacing: 2px;
+        margin-top: 10px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>PisoWiFi Access</h2>
+    <p>Select a load amount to continue</p>
+
+    <h3>Choose Load</h3>
+
+    <div class="price-box" onclick="choosePrice(5,2)">₱5 — 2 Hours</div>
+    <div class="price-box" onclick="choosePrice(15,5)">₱15 — 5 Hours</div>
+    <div class="price-box" onclick="choosePrice(25,10)">₱25 — 10 Hours</div>
+    <div class="price-box" onclick="choosePrice(40,20)">₱40 — 20 Hours</div>
+    <div class="price-box" onclick="choosePrice(50,24)">₱50 — 1 Day</div>
+
+    <!-- QR PAYMENT -->
+    <div id="qr-section">
+        <h3>Step 1: Pay via GCash</h3>
+        <p>Scan the QR Code to pay.</p>
+        <img src="GCASH_QR_IMAGE.png" width="230">
+        <p id="pay-amount"></p>
+        <button onclick="showReference()">I ALREADY PAID</button>
+    </div>
+
+    <!-- ENTER REFERENCE -->
+    <div id="ref-section">
+        <h3>Step 2: Enter GCash Reference #</h3>
+        <input type="text" id="refno" placeholder="Enter GCash Reference Number">
+        <button onclick="generateVoucher()">Submit</button>
+    </div>
+
+    <!-- SHOW VOUCHER -->
+    <div id="voucher-section">
+        <h3>Your Voucher Code</h3>
+        <div class="voucher" id="voucher"></div>
+        <p>Use this code to connect to WiFi.</p>
+    </div>
+</div>
+
+<script>
+    let selectedAmount = 0;
+    let selectedHours = 0;
+
+    function choosePrice(amount, hours) {
+        selectedAmount = amount;
+        selectedHours = hours;
+
+        document.getElementById("qr-section").style.display = "block";
+        document.getElementById("pay-amount").innerHTML =
+            "Pay <b>₱" + amount + "</b> using GCash.";
+    }
+
+    function showReference() {
+        document.getElementById("ref-section").style.display = "block";
+    }
+
+    function generateVoucher() {
+        let ref = document.getElementById("refno").value;
+
+        if (ref.length < 5) {
+            alert("Invalid GCash Reference Number.");
+            return;
+        }
+
+        let voucher = "WIFI-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+        document.getElementById("voucher").innerHTML = voucher;
+        document.getElementById("voucher-section").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
